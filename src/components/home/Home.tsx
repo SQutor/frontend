@@ -3,6 +3,9 @@ import { motion } from 'framer-motion'
 import SiteHeader from '../layout/SiteHeader'
 import SiteFooter from '../layout/SiteFooter'
 import Avatar from '../ui/Avatar'
+import Mascot from '../ui/Mascot'
+import Meteors from '../ui/Meteors'
+import SpotlightCard from '../ui/SpotlightCard'
 import { leaderboardSeed } from '../../data/leaderboard'
 import { presetForUsername } from '../../data/avatarPresets'
 import {
@@ -147,7 +150,8 @@ function LeaderboardTeaser() {
 
 function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-12 px-4 pb-20 pt-16 md:grid-cols-[1.1fr_1fr] md:px-8 md:pt-24">
+    <section className="relative mx-auto grid max-w-6xl gap-12 overflow-hidden px-4 pb-20 pt-16 md:grid-cols-[1.1fr_1fr] md:px-8 md:pt-24">
+      <Meteors count={14} className="opacity-70" />
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
@@ -185,6 +189,15 @@ function Hero() {
         transition={{ duration: 0.6, delay: 0.1 }}
         className="relative flex items-center justify-center py-4"
       >
+        <div className="absolute -top-12 right-2 z-20 h-24 w-24 sm:-top-14 sm:right-8 sm:h-28 sm:w-28">
+          <Mascot
+            className="h-full w-full drop-shadow-[0_10px_28px_rgba(255,46,136,0.45)]"
+            expression="excited"
+            wave
+            lively
+          />
+        </div>
+
         <div className="app-card w-full max-w-sm -rotate-3 p-5">
           <div className="mb-3 flex items-center justify-between">
             <span className="badge border-brand-purple/30 bg-brand-purple/10 text-brand-purple">Statistics</span>
@@ -253,34 +266,34 @@ function FeatureGrid() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: i * 0.05 }}
-            className={`app-card flex flex-col justify-between p-6 ${
-              f.big ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : ''
-            }`}
+            className={f.big ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : ''}
           >
-            <div>
-              <div className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-brand-pink">
-                <f.icon className="h-5 w-5" />
+            <SpotlightCard className="app-card flex h-full flex-col justify-between p-6">
+              <div>
+                <div className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-brand-pink">
+                  <f.icon className="h-5 w-5" />
+                </div>
+                <h3 className={`font-display mt-4 font-semibold text-white ${f.big ? 'text-xl' : 'text-base'}`}>
+                  {f.title}
+                </h3>
+                <p className={`mt-2 text-slate-400 ${f.big ? 'text-sm leading-relaxed' : 'text-sm'}`}>{f.body}</p>
               </div>
-              <h3 className={`font-display mt-4 font-semibold text-white ${f.big ? 'text-xl' : 'text-base'}`}>
-                {f.title}
-              </h3>
-              <p className={`mt-2 text-slate-400 ${f.big ? 'text-sm leading-relaxed' : 'text-sm'}`}>{f.body}</p>
-            </div>
-            {f.big && (
-              <div className="mt-6 flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-300">Q3. Algebra</span>
-                  <span className="text-slate-500">4 marks</span>
+              {f.big && (
+                <div className="mt-6 flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-slate-300">Q3. Algebra</span>
+                    <span className="text-slate-500">4 marks</span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-slate-300">Q4. Trigonometry</span>
+                    <span className="text-slate-500">3 marks</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-brand-pink">
+                    <SparklesIcon className="h-3.5 w-3.5" /> Generated in ~2 seconds
+                  </div>
                 </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-300">Q4. Trigonometry</span>
-                  <span className="text-slate-500">3 marks</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs font-medium text-brand-pink">
-                  <SparklesIcon className="h-3.5 w-3.5" /> Generated in ~2 seconds
-                </div>
-              </div>
-            )}
+              )}
+            </SpotlightCard>
           </motion.div>
         ))}
       </div>

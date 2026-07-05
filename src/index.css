@@ -18,12 +18,33 @@
     font-family: 'Sora', 'Segoe UI', system-ui, -apple-system, sans-serif;
     background-color: #08080e;
     background-image:
-      radial-gradient(900px circle at 10% -15%, rgba(255, 46, 136, 0.14), transparent 55%),
-      radial-gradient(800px circle at 110% -5%, rgba(63, 215, 255, 0.09), transparent 50%),
+      radial-gradient(900px circle, rgba(255, 46, 136, 0.16), transparent 55%),
+      radial-gradient(800px circle, rgba(63, 215, 255, 0.11), transparent 50%),
+      radial-gradient(700px circle, rgba(168, 85, 247, 0.09), transparent 55%),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-    background-size: auto, auto, 90px 90px;
-    background-attachment: fixed, fixed, fixed;
-    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: 10% -15%, 110% -5%, 50% 90%, 0 0;
+    background-size: auto, auto, auto, 90px 90px;
+    background-attachment: fixed, fixed, fixed, fixed;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    animation: aurora-drift 26s ease-in-out infinite alternate;
+  }
+
+  @keyframes aurora-drift {
+    0% {
+      background-position: 10% -15%, 110% -5%, 50% 95%, 0 0;
+    }
+    50% {
+      background-position: 18% -6%, 98% 6%, 42% 85%, 0 0;
+    }
+    100% {
+      background-position: 6% -20%, 114% -12%, 58% 98%, 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      animation: none;
+    }
   }
 
   h1, h2, h3, h4 {
@@ -90,5 +111,43 @@
 
   .glass-panel {
     @apply rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur;
+  }
+
+  .meteor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 2px;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation-name: meteor;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .meteor::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 1px;
+    width: 70px;
+    transform: translateY(-50%);
+    background: linear-gradient(to right, var(--meteor-color, rgba(255, 46, 136, 0.7)), transparent);
+  }
+}
+
+@keyframes meteor {
+  0% {
+    transform: rotate(215deg) translateX(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(215deg) translateX(-500px);
+    opacity: 0;
   }
 }
